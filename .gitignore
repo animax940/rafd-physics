@@ -1,0 +1,12 @@
+# ملفات لا تُنشر على الموقع
+.claude/
+.RafdIconStudio/
+المصادر/
+docs/
+audio/narration-old-*/
+*.docx
+PROMPT_طلب_المنصة.md
+تشغيل المنصة.bat
+desktop.ini
+Thumbs.db
+*.ico

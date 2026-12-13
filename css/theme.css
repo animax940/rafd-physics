@@ -1,0 +1,68 @@
+/* ============================================================
+   RAFD Science Lab — رموز الثيم (Design Tokens)
+   القيم الأساسية تُحقن من js/core/theme.js حسب الثيم ومحرر الألوان.
+   هنا القيم الافتراضية (الثيم المظلم) + المتغيرات المشتقة.
+   ============================================================ */
+:root{
+  /* الخلفيات */
+  --bg:#070b1a; --bg-2:#0e1534;
+  /* العناصر المتحركة */
+  --anim-1:#3b5bff; --anim-2:#9b4dff; --anim-3:#00d4ff;
+  --particle-pos:#ff6b8a; --particle-neg:#4fc3ff;
+  /* البطاقات */
+  --card:#121a3a; --card-2:#0d1430; --card-border:#2a3a7a;
+  /* الحواف اللامعة */
+  --glow:#6c8cff; --glow-2:#c08bff; --sheen:#ffffff;
+  /* النصوص */
+  --heading:#f3f6ff; --text:#d6defa; --text-2:#8f9cc8; --accent-text:#8fd8ff;
+  --instr:#ff9a3c;  /* التعليمات: برتقالي بارز */
+  /* المفاتيح */
+  --btn:#4a6bff; --btn-2:#8a4dff; --btn-text:#ffffff;
+  --btn-ghost:#1b2552; --btn-ghost-text:#cfd8ff;
+  /* مؤشرات التقدم */
+  --prog:#35e0b0; --prog-track:#1d2750;
+  /* الحالات */
+  --ok:#2fd39b; --bad:#ff5f7a; --warn:#ffb547;
+  --note:#00d4ff; --note-ink:#04222c;   /* صناديق الملاحظات (التغذية الراجعة والاستنتاج): كايان */
+  --blink:#3b8cff;  /* وميض حواف المرحلة الحالية: أزرق */
+  --focus:#ffd23f;  /* إطار التحديد: أصفر بارز */
+  --sweep-alpha:6%; /* شدة اللمعة المتحركة (من الإعدادات) */
+  --close:#e5383b;  /* مفاتيح إغلاق النوافذ: مربع أحمر وعلامة X بيضاء */
+  /* المختبر */
+  --lab-bg:#0a1029; --lab-bg-2:#1d1650; --lab-table:#1a2246; --lab-highlight:#ffe066;
+  /* نافذة التجربة: زهري ← بنفسجي */
+  --win-1:#a8326e; --win-2:#5a2fc2;
+  /* شاشتا المختبر: خلفية كل لوحة ولون نص عنوانها (من الإعدادات) */
+  --panel-exp:#0a1029; --panel-exp-title:#f3f6ff; --panel-tools:#0a1029; --panel-tools-title:#f3f6ff;
+  --panel-exp-2:var(--panel-exp); --panel-tools-2:var(--panel-tools);
+  /* التحديد حول الأدوات */
+  --hl-alpha:.75; --hl-dash:10 8; --hl-cap:butt;
+
+  /* الخطوط والأحجام (من الإعدادات) */
+  --font-body:"IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  --font-head:"Readex Pro", "IBM Plex Sans Arabic", sans-serif;
+  --fs-scale:1;     /* حجم نص الشروحات */
+  --fh-scale:1;     /* حجم العناوين */
+  --instr-scale:1;  /* حجم التعليمات */
+  --motion:1;       /* سرعة الحركة: 0.6 سريع — 1.6 بطيء */
+
+  /* مشتقة */
+  --radius-xl:28px; --radius-lg:22px; --radius-md:16px; --radius-sm:12px;
+  --card-glass:color-mix(in srgb, var(--card) 82%, transparent);
+  /* التدرجات (تُحسب في theme.js من «نظام التدرج اللوني»؛ هذه قيمها الافتراضية) */
+  --bg-grad:var(--bg);
+  --card-grad:linear-gradient(160deg,color-mix(in srgb,var(--card) 92%,transparent),color-mix(in srgb,var(--card-2) 88%,transparent));
+  --btn-grad:linear-gradient(135deg,var(--btn),var(--btn-2));
+  --win-grad:linear-gradient(135deg,var(--win-1),var(--win-2));
+  --screen-angle:160;
+  /* تمويه شديد خلف النوافذ المؤقتة حتى لا تبدو امتدادًا لما خلفها */
+  --veil-blur:18px; --veil-bg:color-mix(in srgb, var(--bg) 55%, transparent);
+  --card-line:color-mix(in srgb, var(--card-border) 70%, transparent);
+  --shadow:0 18px 50px -18px color-mix(in srgb, #000 70%, transparent),
+           0 2px 0 0 color-mix(in srgb, var(--sheen) 6%, transparent) inset;
+  --t-fast:calc(.18s * var(--motion));
+  --t-med:calc(.38s * var(--motion));
+  --t-slow:calc(.8s * var(--motion));
+  color-scheme: dark;
+}
+:root[data-theme="light"]{ color-scheme: light; --note:#0891b2; --note-ink:#fff; }

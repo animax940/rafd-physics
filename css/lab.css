@@ -1,0 +1,203 @@
+/* ============================================================
+   المختبر
+   ============================================================ */
+.lab{position:relative;z-index:1;height:calc(100vh - 68px);min-height:600px;display:flex;flex-direction:column;padding:14px clamp(10px,2vw,22px) 14px;gap:12px}
+.lab-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.lab-top h2{margin:0;font-size:calc(1.2rem*var(--fh-scale))}
+.lab-top .exp-chips{display:flex;gap:8px;flex-wrap:wrap}
+.exp-chip{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border-radius:14px;border:1px solid var(--card-line);background:var(--card-glass);font-size:1rem;color:var(--text-2);transition:all var(--t-med)}
+.exp-chip .n{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:var(--btn-ghost);font-family:var(--font-head);font-size:.875rem}
+.exp-chip.cur{border-color:var(--glow);color:var(--heading);box-shadow:0 0 20px -8px var(--glow)}
+.exp-chip.cur .n{background:var(--btn-grad);color:#fff}
+.exp-chip.done{color:var(--ok)} .exp-chip.done .n{background:var(--ok);color:#fff}
+@media (max-width:1000px){.exp-chip .t{display:none}}
+.lab-main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 340px;gap:12px}
+@media (max-width:1000px){.lab{height:auto}.lab-main{grid-template-columns:1fr}.lab-stage{aspect-ratio:1200/640;min-height:0}}
+/* رمادي حجري أثناء قراءة تعليمات الخطوة فقط (الصنف dim من lab.js)؛ الشحنات والأسماء تبقى بألوانها */
+.scene .tool.dim .body > :not(.charges):not(.bal):not(defs),.scene .tool.dim .bal > :not(.charges){filter:url(#stoneF)}
+.scene .tool.dim .body > g[filter],.scene .tool.dim .bal > g[filter]{filter:url(#stoneF) drop-shadow(0 10px 8px rgb(0 0 0 / .35))}
+.scene .tool.live:not(.dragging) > .body{animation:liveGlow calc(1.2s*var(--motion)) ease-in-out infinite}
+@keyframes liveGlow{0%,100%{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--lab-highlight) 70%,transparent))}
+  50%{filter:drop-shadow(0 0 18px var(--lab-highlight)) drop-shadow(0 0 6px var(--lab-highlight))}}
+.scene .no-mark{pointer-events:none;transition:opacity var(--t-fast)}
+/* المسرح شفاف: لوحتا «الأدوات» و«منطقة التجربة» مرسومتان داخله كشاشتين منفصلتين (lab-tools.js) */
+.lab-stage{position:relative;border-radius:var(--radius-xl);overflow:hidden;min-height:340px;isolation:isolate}
+.scene .panel-title{font-family:var(--font-head);font-weight:700;font-size:clamp(26px,calc(19px*var(--scene-k,1)),36px);fill:var(--heading)}
+.scene .pt-exp{fill:var(--panel-exp-title)} .scene .pt-tools{fill:var(--panel-tools-title)}
+.scene .hl-glow{opacity:var(--hl-alpha);transform-box:fill-box;transform-origin:center;animation:hlGlow calc(1.6s*var(--motion)) ease-in-out infinite}
+@keyframes hlGlow{0%,100%{transform:scale(.9);opacity:calc(var(--hl-alpha)*.5)}50%{transform:scale(1.06);opacity:var(--hl-alpha)}}
+.lab-stage svg.scene{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none}
+.scene .tool{transition:opacity calc(.6s*var(--motion)) ease, filter var(--t-fast)}
+.scene .tool.drag{cursor:grab}
+.scene .tool.drag:active{cursor:grabbing}
+.scene .tool.dragging{filter:drop-shadow(0 18px 18px rgba(0,0,0,.45))}
+.scene .tool.fade-out{opacity:0!important}
+.scene .tool.pre{opacity:0}
+.scene .tool .body{transition:transform calc(.5s*var(--motion)) cubic-bezier(.2,.8,.2,1)}
+.scene .tool.pre .body{transform:translateY(-30px) scale(.9)}
+/* التحديد حول الأدوات: حلقة (شكلها وشدّتها ولونها من الإعدادات) أو إضاءة خلفية نابضة */
+.scene .hl{fill:none;stroke:var(--lab-highlight);stroke-opacity:var(--hl-alpha);stroke-width:4.5;stroke-dasharray:var(--hl-dash);stroke-linecap:var(--hl-cap);animation:hlspin calc(6s*var(--motion)) linear infinite, hlfade calc(1.4s*var(--motion)) ease-in-out infinite alternate;filter:drop-shadow(0 0 8px var(--lab-highlight))}
+@keyframes hlspin{to{stroke-dashoffset:-180}} @keyframes hlfade{from{opacity:.55}to{opacity:1}}
+.scene .charge-sym{transition:opacity .4s, transform .4s}
+.scene .ghost-hand{pointer-events:none;opacity:.0;transition:opacity .4s}
+.scene .ghost-hand.on{opacity:.95}
+/* --scene-k: نسبة تصغير المسرح (من lab.js)؛ الحجم يكبر عند التصغير ليبقى مقروءًا على الشاشة */
+.scene .tool-label{font-family:var(--font-head);font-size:clamp(21px,calc(16px*var(--scene-k,1)),32px);fill:var(--text);paint-order:stroke;stroke:var(--lab-bg);stroke-width:5px;pointer-events:none;opacity:.85}
+.scene .tools .tool-label{font-size:clamp(18px,calc(13.5px*var(--scene-k,1)),27px)}   /* داخل الأدوات المكبّرة ×1.2 */
+/* أثناء تحريك الطالب للأدوات تختفي أسماؤها (واسم منطقة الدلك) حتى لا تتداخل مع الأشكال، وتعود في التوقف بين الخطوات */
+.scene .tool-label{transition:opacity calc(.35s*var(--motion)) ease}
+.scene.acting .tool-label{opacity:0}
+.scene .force-label{font-family:var(--font-head);font-weight:700;font-size:clamp(24px,calc(18px*var(--scene-k,1)),36px);paint-order:stroke;stroke:var(--lab-bg);stroke-width:6px}
+
+/* النوافذ المؤقتة (السيناريو، الخاتمة، الإيقاف): فوق الشاشة كلها، وما خلفها مموّه بشدة */
+.lab-ov,.paused-veil{position:fixed;z-index:20;inset:0;display:grid;place-items:center;padding:84px clamp(12px,3vw,40px) 20px;
+  background:var(--veil-bg);-webkit-backdrop-filter:blur(var(--veil-blur));backdrop-filter:blur(var(--veil-blur));animation:fadeIn var(--t-med) both}
+.lab-ov:empty{display:none}
+.paused-veil{z-index:25}
+/* نافذة التجربة (الهدف والأدوات): تدرج زهري ← بنفسجي يميّزها عمّا خلفها */
+.scenario{width:min(860px,100%);max-height:calc(100vh - 110px);overflow:auto;animation:popIn var(--t-slow) cubic-bezier(.2,.9,.25,1.1) both;
+  background:var(--win-grad);box-shadow:0 30px 90px -20px color-mix(in srgb,var(--win-2) 70%,#000),0 0 0 1px color-mix(in srgb,var(--win-1) 55%,transparent)}
+.scenario .sc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin-bottom:10px}
+.scenario .sc-actions{display:flex;gap:10px;flex-wrap:wrap}
+.scenario{width:min(1100px,100%)}
+.scenario .sc-body{display:grid;grid-template-columns:1.1fr 1fr;gap:16px 26px;align-items:start}
+.scenario .sc-info .story{margin-bottom:12px}
+.scenario .sc-info .safety{margin:0}
+.scenario .sc-tools h3{margin-top:0}
+.scenario .tool-grid{grid-template-columns:repeat(2,1fr);margin:8px 0 0}
+.scenario .tool-card svg{height:48px}
+@media (max-width:900px){
+  .scenario .sc-body{grid-template-columns:1fr}
+  .scenario .tool-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+}
+.act-label{display:inline-block;font-family:var(--font-head);font-size:.85rem;font-weight:700;color:var(--accent-text);background:color-mix(in srgb,var(--glow) 14%,transparent);padding:2px 12px;border-radius:8px;margin-bottom:4px;letter-spacing:.04em}
+.scenario .kick{font-family:var(--font-head);color:var(--accent-text);letter-spacing:.06em;font-size:1rem}
+.scenario h2{margin:.1em 0 .3em}
+.scenario .goal{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:color-mix(in srgb,var(--glow) 10%,transparent);margin-bottom:12px;color:var(--heading)}
+.scenario .goal svg{width:22px;height:22px;flex:none;color:var(--accent-text);margin-top:3px}
+.scenario .story{font-size:calc(1.08rem*var(--fs-scale))}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0}
+.tool-card{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px;border-radius:16px;border:1px solid var(--card-line);background:color-mix(in srgb,var(--bg) 35%,transparent);text-align:center;font-size:1rem;color:var(--heading);transition:all var(--t-fast)}
+.tool-card:hover,.tool-card.on{border-color:var(--glow);transform:translateY(-2px)}
+.tool-card svg{width:100%;height:56px}
+.tool-card small{color:var(--text-2);font-size:calc(1rem*var(--fs-scale));line-height:1.5;display:none}
+.tool-card.on small{display:block}
+.safety{list-style:none;padding:12px 14px;margin:0 0 14px;border-radius:16px;background:color-mix(in srgb,var(--warn) 10%,transparent);border:1px solid color-mix(in srgb,var(--warn) 40%,transparent)}
+.safety li{display:flex;gap:8px;align-items:flex-start;font-size:calc(1rem*var(--fs-scale))}
+.safety svg{width:18px;height:18px;color:var(--warn);flex:none;margin-top:4px}
+/* أسئلة المختبر: نافذة كبيرة في وسط الشاشة، والتجربة خلفها مموّهة (تكبير وتلاشٍ ناعمان) */
+.q-veil{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:84px clamp(12px,3vw,40px) 20px;
+  background:var(--veil-bg);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);
+  opacity:0;visibility:hidden;pointer-events:none;transition:opacity var(--t-med) ease,backdrop-filter var(--t-med) ease,-webkit-backdrop-filter var(--t-med) ease,visibility 0s linear var(--t-med)}
+.q-veil.show{opacity:1;visibility:visible;pointer-events:auto;-webkit-backdrop-filter:blur(var(--veil-blur));backdrop-filter:blur(var(--veil-blur));
+  transition:opacity var(--t-med) ease,backdrop-filter var(--t-med) ease,-webkit-backdrop-filter var(--t-med) ease,visibility 0s}
+.lab-q{width:min(880px,100%);max-height:calc(100vh - 110px);overflow:auto;padding:clamp(22px,3vw,36px);box-shadow:0 30px 80px -20px color-mix(in srgb,#000 70%,transparent),0 0 0 1px color-mix(in srgb,var(--glow) 35%,transparent);
+  animation:qIn calc(var(--t-med)*1.25) cubic-bezier(.2,.9,.25,1.12) both}
+.lab-q.out{animation:qOut calc(var(--t-med)*.7) ease both}
+.lab-q.trans{animation:none}   /* الانتقال السينمائي المختار يحل محل حركة الظهور الأصلية */
+@keyframes qIn{from{opacity:0;transform:scale(.9)}}
+@keyframes qOut{to{opacity:0;transform:scale(.94)}}
+.lab-q .q-text{font-size:calc(1.45rem*var(--fs-scale));margin-bottom:18px}
+.lab-q .opt{min-height:62px;padding:12px 18px;font-size:calc(1.12rem*var(--fs-scale))}
+.outro{width:min(600px,100%);max-height:calc(100vh - 110px);overflow:auto;text-align:center;animation:popIn var(--t-slow) cubic-bezier(.2,.9,.25,1.2) both}
+.outro .medal{width:72px;height:72px}
+.outro .law{font-family:var(--font-head);font-size:calc(1.35rem*var(--fh-scale));color:var(--heading);margin:8px 0 14px;padding:14px;border-radius:18px;background:color-mix(in srgb,var(--note) 12%,transparent);border:1px solid color-mix(in srgb,var(--note) 40%,transparent)}
+.paused-veil .card{text-align:center}
+/* شريط التعليمات: خانة ثابتة فوق المسرح لا تحجب التجربة، يظهر عند استدعائه بتكبير وتلاشٍ ناعمين */
+.lab-col{display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0}
+.lab-col .lab-stage{flex:1 1 auto}
+.instr-slot{flex:none;display:grid;min-height:62px}
+.instr-slot>*{grid-area:1/1}
+.instr-call{justify-self:start;align-self:center;display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:99px;border:1px dashed var(--card-line);background:transparent;
+  color:var(--text-2);font-family:var(--font-head);font-size:1rem;transition:opacity var(--t-med) ease,transform var(--t-med) cubic-bezier(.2,.8,.2,1),color var(--t-fast),border-color var(--t-fast)}
+.instr-call svg{width:18px;height:18px}
+.instr-call:hover{color:var(--heading);border-color:var(--glow)}
+.instr-slot.show .instr-call{opacity:0;transform:scale(.8);pointer-events:none}
+.instr-bar{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 16px;border-radius:18px;background:var(--card-glass);backdrop-filter:blur(8px);
+  border:1px solid color-mix(in srgb,var(--glow) 45%,var(--card-line));box-shadow:0 0 26px -12px var(--glow);color:var(--heading);
+  opacity:0;transform:scale(.92);visibility:hidden;pointer-events:none;
+  transition:opacity var(--t-med) ease,transform var(--t-med) cubic-bezier(.4,0,.6,1),visibility 0s linear var(--t-med)}
+.instr-slot.show .instr-bar{opacity:1;transform:scale(1);visibility:visible;pointer-events:auto;
+  transition:opacity var(--t-med) ease,transform calc(var(--t-med)*1.2) cubic-bezier(.2,.9,.25,1.12),visibility 0s}
+.instr-bar .spk{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--btn-grad);color:#fff;flex:none}
+.instr-bar .spk svg{width:20px;height:20px;grid-area:1/1}
+.instr-bar .spk.talk svg{animation:talk .5s ease-in-out infinite alternate}
+@keyframes talk{to{transform:scale(1.18)}}
+.instr-bar .spk svg:last-child,.instr-bar.info .spk svg:first-child{display:none}
+.instr-bar.info .spk svg:last-child{display:block}
+/* الإضاءة كلمةً كلمة مع الصوت: الكلمة الحالية تمتلئ من اليمين، فيكتمل السطر العلوي قبل السفلي */
+.instr-bar .line{flex:1;font-family:var(--font-head);font-size:calc(1.08rem*var(--instr-scale));line-height:1.75;font-weight:600;--rd:var(--ok);--dim:var(--instr)}   /* برتقالي قبل القراءة، ويتحوّل أخضر كلمة كلمة مع الصوت */
+.instr-bar .line .w{color:var(--dim);transition:color var(--t-fast),text-shadow var(--t-fast)}
+.instr-bar .line .w.on{color:var(--rd);text-shadow:0 0 14px color-mix(in srgb,var(--rd) 45%,transparent)}
+.instr-bar .line .w.cur{background:linear-gradient(to left,var(--rd) var(--wp,0%),var(--dim) var(--wp,0%));-webkit-background-clip:text;background-clip:text;color:transparent}
+.instr-bar .info{display:none;flex:1;font-size:calc(1.05rem*var(--fs-scale));line-height:1.7;color:var(--text)}
+.instr-bar .info b{color:var(--heading);font-family:var(--font-head);margin-inline-end:8px}
+.instr-bar.info .line,.instr-bar.info .narr-only{display:none}
+.instr-bar.info .info{display:block}
+.instr-bar button{background:var(--btn-ghost);border:0;color:var(--btn-ghost-text);width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none}
+.instr-bar button svg{width:18px;height:18px}
+.instr-bar button.close-btn{background:var(--close);color:#fff}
+
+/* اللوحة الجانبية */
+.lab-side{display:flex;flex-direction:column;gap:12px;min-height:0}
+.lab-side .card{padding:16px}
+.now{flex:none}
+/* زر إعادة التجربة: مربع بسهم دائري في زاوية «منطقة التجربة»، رمادي حتى يتفعّل ثم يتلوّن (فوق طبقات التمويه) */
+.lab-replay{position:absolute;z-index:22;width:50px;height:50px;transform:translate(0,-100%);border-radius:14px;display:grid;place-items:center;
+  border:1.5px solid color-mix(in srgb,var(--text-2) 55%,transparent);background:color-mix(in srgb,var(--card) 85%,transparent);color:var(--text-2);
+  opacity:.75;cursor:not-allowed;transition:background var(--t-med),color var(--t-med),box-shadow var(--t-med),opacity var(--t-med)}
+.lab-replay svg{width:26px;height:26px}
+.lab-replay.on{opacity:1;cursor:pointer;color:#fff;border-color:transparent;background:var(--btn-grad);box-shadow:0 0 0 2px color-mix(in srgb,var(--glow) 55%,transparent),0 10px 24px -10px var(--glow)}
+.lab-replay.on:hover{transform:translate(0,-100%) scale(1.06)}
+.lab-replay.hidden{display:none}
+/* زر «التالي» بعد آخر خطوة عملية: الأسئلة لا تظهر إلا بالضغط عليه */
+.now .now-next{margin-top:12px;width:100%}
+/* مربع التعليمات: إطار متوهج ينبض بلون التعليمات إلى أن ينفّذ الطالب الخطوة */
+.now.pulse{animation:nowPulse calc(1.2s*var(--motion)) ease-in-out infinite}
+.now.pulse::before{background:linear-gradient(135deg,var(--ok),color-mix(in srgb,var(--ok) 55%,#fff) 50%,var(--ok))}
+@keyframes nowPulse{
+  0%,100%{box-shadow:var(--shadow),0 0 0 0 transparent,0 0 0 0 transparent}
+  50%{box-shadow:var(--shadow),0 0 0 4px color-mix(in srgb,var(--ok) 75%,transparent),0 0 34px 8px color-mix(in srgb,var(--ok) 60%,transparent)}}
+:root.reduce .now.pulse{animation:none!important;box-shadow:var(--shadow),0 0 0 4px color-mix(in srgb,var(--ok) 75%,transparent)}
+.now .kick{display:flex;align-items:center;gap:8px;font-family:var(--font-head);font-size:1rem;color:var(--accent-text)}
+.now .kick svg{width:18px;height:18px}
+.now .instr{font-family:var(--font-head);font-size:calc(1.12rem*var(--instr-scale));color:var(--instr);line-height:1.65;margin:8px 0 6px;font-weight:600}
+.now .state{display:flex;gap:8px;align-items:center;font-size:1rem;color:var(--text-2)}
+.now .state .dot{width:9px;height:9px;border-radius:50%;background:var(--warn);animation:pulse 1.4s infinite}
+.now .state.go .dot{background:var(--ok)}
+.meter{margin-top:10px}
+.meter .lbl{display:flex;justify-content:space-between;font-size:1rem;color:var(--text-2)}
+.meter .track{height:12px;border-radius:12px;background:var(--prog-track);overflow:hidden;margin-top:4px}
+.meter .track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--particle-neg),var(--particle-pos));border-radius:inherit;transition:width .3s}
+.side-tabs{display:flex;gap:6px;margin-bottom:10px}
+.side-tabs button{flex:1;padding:8px;border-radius:12px;border:0;background:var(--btn-ghost);color:var(--btn-ghost-text);font-weight:600;font-size:1rem;display:flex;gap:6px;justify-content:center;align-items:center}
+.side-tabs button svg{width:16px;height:16px}
+.side-tabs button.on{background:var(--btn-grad);color:var(--btn-text)}
+.side-scroll{flex:1;min-height:0;overflow:auto}
+.steplist{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.steplist li{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:12px;font-size:calc(1rem*var(--fs-scale));color:var(--text-2);transition:all var(--t-med)}
+.steplist li .b{width:24px;height:24px;border-radius:8px;flex:none;display:grid;place-items:center;background:var(--btn-ghost);font-family:var(--font-head);font-size:.875rem}
+.steplist li .b svg{width:14px;height:14px}
+.steplist li.cur{background:color-mix(in srgb,var(--glow) 12%,transparent);color:var(--heading)}
+.steplist li.cur .b{background:var(--btn-grad);color:#fff}
+.steplist li.done{color:var(--text)} .steplist li.done .b{background:var(--ok);color:#fff}
+.nb-table{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:calc(1rem*var(--fs-scale))}
+.nb-table th{color:var(--text-2);font-weight:600;text-align:start;padding:0 6px}
+.nb-table td{background:color-mix(in srgb,var(--bg) 35%,transparent);padding:8px;vertical-align:top;color:var(--heading)}
+.nb-table td:first-child{border-radius:0 10px 10px 0;font-family:var(--font-head);color:var(--accent-text)}
+.nb-table td:last-child{border-radius:10px 0 0 10px}
+.nb-table .empty{color:var(--text-2);opacity:.6}
+.nb-match{font-size:.875rem;padding:1px 6px;border-radius:6px;display:inline-block;margin-top:3px}
+.nb-match.y{background:color-mix(in srgb,var(--ok) 20%,transparent);color:var(--ok)}
+.nb-match.n{background:color-mix(in srgb,var(--warn) 20%,transparent);color:var(--warn)}
+
+/* شاشات صغيرة (هاتف): النوافذ والأسئلة والترجمة تظهر فوق الشاشة كاملة */
+.lab-main>*{min-width:0}
+@media (max-width:760px){
+  .lab{padding:10px 10px 24px}
+  .lab-stage{border-radius:var(--radius-lg);isolation:auto}
+  .lab-ov,.paused-veil,.q-veil{padding:76px 8px 8px}
+  .scenario,.outro{max-height:calc(100vh - 90px)}
+  .lab-q{max-height:calc(100vh - 90px)}
+  .tool-grid{grid-template-columns:repeat(2,1fr)}
+}
